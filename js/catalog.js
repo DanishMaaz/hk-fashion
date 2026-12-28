@@ -40,7 +40,7 @@ window.HK_CATALOG = {
           "id": "kurtis-01",
           "name": "Kurti Design 01",
           "price": null,
-          "image": null,
+          "image": "assets/images/products/kurtis-01-my7qrv35t9x9.jpg",
           "alt": ""
         },
         {
