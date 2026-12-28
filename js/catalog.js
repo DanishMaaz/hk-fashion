@@ -2,7 +2,9 @@
  * H.K FASHION — shop settings, prices and product photos.
  * ------------------------------------------------------
  * This is the only file you need to edit to update prices, names or photos.
- * After editing, save the file and upload/commit it to GitHub Pages.
+ * Easiest: use the Owner Studio at https://danishmaaz.github.io/hk-fashion/admin/
+ * — it updates this file, the photos and the phone fallbacks for you.
+ * Or edit this file by hand and commit it to GitHub Pages.
  *
  * PRICES
  *   - Put a number in `price` (for example 499) to show "₹499" below that

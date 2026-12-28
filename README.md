@@ -3,11 +3,14 @@
 A fast, static website for **H.K Fashion**, B.H. Complex, No. 11/12, A.S. Char Street, Chickpet, Bengaluru, Karnataka 560053.
 
 - **Live site:** https://danishmaaz.github.io/hk-fashion/
+- **Owner Studio (private editor):** https://danishmaaz.github.io/hk-fashion/admin/
 - **Repository:** https://github.com/DanishMaaz/hk-fashion
 - **Enquiries:** WhatsApp and click-to-call on [+91 86606 63399](tel:+918660663399)
 - **Hosting:** GitHub Pages — free, HTTPS, no server, no database, no subscriptions.
 
 The page is fully readable without JavaScript. JavaScript only fills in prices/photos from `js/catalog.js`, personalises WhatsApp links, opens the mobile menu and animates sections into view.
+
+The boutique owner can update photos, names, prices and the shop phone from a phone or computer using **Owner Studio** — no coding and no paid backend. See [Owner Studio](#owner-studio--edit-without-code) below.
 
 ---
 
@@ -20,18 +23,22 @@ hk-fashion/
 ├── robots.txt                  Search-engine crawl rules
 ├── sitemap.xml                 Single-page sitemap
 ├── site.webmanifest            Installable web-app metadata
+├── admin/                      Owner Studio — private, no-index editing page
+│   ├── index.html              Sign-in gate, products/photos, shop phone, help
+│   ├── admin.css               Studio styles (same maroon/ivory/gold palette)
+│   └── admin.js                Photo cropper + GitHub publishing logic
 ├── css/styles.css              All styles (royal maroon, ivory, antique gold)
-├── js/catalog.js               ← EDIT THIS for prices, names and photos
+├── js/catalog.js               ← Shop data: prices, names, photos, phone
 ├── js/main.js                  Front-end behaviour
 └── assets/
     ├── fonts/                  Self-hosted Cormorant Garamond + Jost (OFL)
     ├── icons/                  Favicon and app icons
     └── images/
-        ├── products/           ← PUT PRODUCT PHOTOS HERE
+        ├── products/           ← Product photos live here
         └── social/             1200×630 WhatsApp/social share image
 ```
 
-No trackers, no analytics, no cookies and no third-party runtime requests (fonts and images are served from the site itself).
+The public page has no trackers, no analytics, no cookies and no third-party runtime requests (fonts and images are served from the site itself). Owner Studio is a separate private page that talks only to `api.github.com` and never loads on the public page.
 
 ---
 
@@ -44,6 +51,55 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000>.
+
+---
+
+## Owner Studio — edit without code
+
+**Open:** https://danishmaaz.github.io/hk-fashion/admin/ (there is also a discreet **Owner studio** link in the website footer).
+
+Owner Studio is a static page in this repository. There is no server, database or subscription: when the owner presses **Save changes**, the browser sends the edits straight to GitHub using the owner's own fine-grained access token. GitHub Pages then republishes the website automatically, usually within a minute.
+
+### One-time setup: create the owner's access token
+
+Each device/browser the owner uses needs a token once. The token is never written into the repository or the website.
+
+1. Sign in to GitHub as the account that owns this repository (`DanishMaaz`) and open **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token** (direct link: <https://github.com/settings/personal-access-tokens/new>).
+2. **Token name:** e.g. `H.K Fashion Owner Studio`. Choose an **Expiration** the owner is comfortable with (GitHub will ask them to sign in again when it expires).
+3. **Repository access:** choose **Only select repositories** and tick **`hk-fashion`**.
+4. **Repository permissions:** set **Contents** to **Read and write**. Nothing else is required.
+5. Press **Generate token** and copy the token (`github_pat_…`).
+6. Open <https://danishmaaz.github.io/hk-fashion/admin/>, paste the token and press **Open my studio**. Leave **Keep me signed in on this device** ticked on a personal phone/computer; untick it on a shared device.
+
+The token is stored only in that browser's local storage (ticked) or session storage (unticked). To disconnect a device, press **Sign out** in the studio. A classic token with `repo` scope also works, but a fine-grained token limited to this one repository is safer.
+
+### What the owner can change
+
+| Tab | What it edits | What happens on save |
+| --- | --- | --- |
+| **Products & photos** | Per shelf: a shelf **starting price**; per product: **name**, **price**, optional **photo description**, and the photo itself | Updates `js/catalog.js`, uploads optimised photos to `assets/images/products/`, deletes old photo files that are no longer used |
+| **Shop phone** | The single 10-digit Indian mobile number used for calls and WhatsApp | Updates `js/catalog.js` **and** the no-JavaScript fallback links, visible numbers, metadata and JSON-LD in `index.html` and `404.html` |
+| **How it works** | Built-in instructions for the owner | Nothing — reference only |
+
+**Prices:** prices are whole rupees (digits only). A product price shows below its photo. A shelf starting price shows as “Starting from ₹…” in the shelf heading and quick links, and products without their own price show “From ₹…”. Leave both blank and the card shows **Ask for price** — no price is invented.
+
+**Photos:** press **Upload photo** or **Replace photo**, choose a picture, then zoom/slide inside the 4:5 crop dialog and press **Use this photo**. The browser crops and resizes it to 800 × 1000 px JPEG, reducing quality step by step to keep it around 420 KB or less. Press **Remove photo** to stage a removal (it can be undone before saving). Uploaded files are named with a fresh suffix (`kurtis-01-<stamp>.jpg`) so browsers and the GitHub Pages cache show the new picture immediately; when a photo is replaced or removed, the previous file is deleted in the same commit only if nothing else references it.
+
+**Saving:** press **Save changes** in the sticky top bar. Changes are staged locally first, so nothing goes live until Save. A single commit is created with GitHub's Git Data API and `main` is moved without force, so a save can never overwrite changes made elsewhere; if the repository moved on since the page loaded, the studio refuses to publish and asks for a reload. A success notice links to the commit, and every save is a dated checkpoint in the repository's history. Closing or reloading the tab with unsaved edits asks for confirmation.
+
+**Shop address, wording and opening hours:** these are not edited in Owner Studio. They live in `index.html` / `css/styles.css` on GitHub.
+
+**Social-share picture:** `assets/images/social/hk-fashion-share.png` is a static 1200×630 image that currently includes the phone number. Changing the phone in Owner Studio updates the page and metadata, but this PNG must be regenerated separately if the number changes.
+
+### Troubleshooting Owner Studio
+
+| Message | What it means |
+| --- | --- |
+| Token was not accepted / no longer accepted | The token is wrong, was revoked, or has expired. Create a new fine-grained token and sign in again. |
+| Can read the website but not save changes | The token's **Contents** permission is read-only. Edit the token and set it to **Read and write** for `hk-fashion`. |
+| Repository could not be found | The token does not include `hk-fashion` under **Only select repositories**. |
+| Website was updated somewhere else | A different tab, device or GitHub edit moved `main` after this page loaded. Reload the studio, re-check the latest version and reapply the edit. |
+| Changes don't show on the public site yet | GitHub Pages normally rebuilds in under a minute. Hard-refresh the public page; photo URLs are cache-busted on every upload. |
 
 ---
 
@@ -119,11 +175,13 @@ phoneDisplay: "+91 86606 63399",  // what visitors see
 currency: "₹",
 ```
 
-If the number changes, also update the pre-filled fallback `wa.me`/`tel:` links in `index.html` (search for `918660663399`) so visitors without JavaScript still reach the right place.
+The easiest way to change the number is **Owner Studio → Shop phone**: it updates all three values above and the pre-filled fallback `wa.me`/`tel:` links, visible numbers, metadata and JSON-LD in `index.html` and `404.html` in one commit. If you edit by hand instead, search both HTML files for `918660663399`, `8660663399`, `86606&nbsp;63399`, `86606 63399` and `+91-8660663399` and replace every form consistently (and regenerate the social-share image as noted above).
 
 ---
 
 ## Editing and publishing
+
+For routine changes, use [Owner Studio](#owner-studio--edit-without-code). The manual routes below still work for layout, wording, address or adding more shelves/products.
 
 This folder is its own Git repository connected to GitHub. From inside `hk-fashion/`:
 
