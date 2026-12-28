@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danishmaaz.github.io/hk-fashion/sitemap.xml

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#4A1222">
+  <title>Page not found | H.K Fashion</title>
+  <link rel="icon" href="/hk-fashion/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/hk-fashion/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="/hk-fashion/css/styles.css">
+  <style>
+    .not-found {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 40px 0;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 520px at 82% 10%, rgba(216, 181, 119, 0.18), transparent 62%),
+        linear-gradient(135deg, #3a0c19 0%, #591628 58%, #360b16 100%);
+      color: var(--ivory-50);
+      text-align: center;
+    }
+
+    .not-found::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: var(--pattern-gold);
+      background-size: 88px 88px;
+      opacity: 0.09;
+    }
+
+    .not-found-inner {
+      max-width: 640px;
+      margin-inline: auto;
+      padding: 0 24px;
+    }
+
+    .not-found .brand {
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+
+    .not-found .brand-mark {
+      border-color: rgba(216, 181, 119, 0.45);
+      background: rgba(216, 181, 119, 0.06);
+      color: var(--gold-300);
+    }
+
+    .not-found .brand-mark::after {
+      border-color: rgba(216, 181, 119, 0.45);
+    }
+
+    .not-found .brand-name {
+      color: var(--ivory-50);
+    }
+
+    .not-found .brand-sub {
+      color: rgba(252, 248, 240, 0.6);
+    }
+
+    .not-found-code {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(5.5rem, 18vw, 9rem);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 0.9;
+      color: var(--gold-300);
+    }
+
+    .not-found h1 {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    .not-found p {
+      max-width: 460px;
+      margin: 0 auto 30px;
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(252, 248, 240, 0.8);
+    }
+
+    .not-found-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .not-found-actions .btn {
+      border: 1px solid transparent;
+    }
+
+    .not-found-actions .btn--gold {
+      background: var(--gold-400);
+      color: var(--maroon-950);
+    }
+
+    .not-found-actions .btn--gold:hover {
+      background: var(--gold-300);
+    }
+
+    .not-found-actions .btn--ghost {
+      border-color: rgba(233, 211, 164, 0.5);
+      color: var(--ivory-50);
+    }
+
+    .not-found-actions .btn--ghost:hover {
+      border-color: var(--gold-300);
+      background: rgba(216, 181, 119, 0.1);
+    }
+
+    .not-found-note {
+      margin: 30px 0 0;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(252, 248, 240, 0.48);
+    }
+
+    .not-found-note a {
+      color: var(--gold-300);
+    }
+  </style>
+</head>
+<body>
+  <main class="not-found">
+    <div class="not-found-inner">
+      <a class="brand" href="/hk-fashion/" aria-label="H.K Fashion — home">
+        <span class="brand-mark" aria-hidden="true">HK</span>
+        <span class="brand-copy">
+          <span class="brand-name">H.K Fashion</span>
+          <span class="brand-sub">Chickpet · Bengaluru</span>
+        </span>
+      </a>
+
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <h1>This shelf seems to be empty.</h1>
+      <p>The page you were looking for isn’t here. Head back to the boutique to browse kurtis, kurti sets, jumbo sets, leggings and straight pants — or simply message us.</p>
+
+      <div class="not-found-actions">
+        <a class="btn btn--gold" href="/hk-fashion/">
+          Back to the boutique
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="https://wa.me/918660663399?text=Hello%20H.K%20Fashion!%20I%27d%20like%20to%20know%20more%20about%20your%20collection." target="_blank" rel="noopener noreferrer">
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <p class="not-found-note">Or call <a href="tel:+918660663399">+91&nbsp;86606&nbsp;63399</a></p>
+    </div>
+  </main>
+</body>
+</html>
