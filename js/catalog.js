@@ -27,64 +27,179 @@
  *   `whatsappNumber` must be the 12-digit number with country code and no "+".
  */
 window.HK_CATALOG = {
-  whatsappNumber: "918660663399",
-  phoneNumber: "+918660663399",
-  phoneDisplay: "+91 86606 63399",
-  currency: "₹",
-
-  shelves: {
-    kurtis: {
-      name: "Kurtis",
-      startingPrice: null,
-      products: [
-        { id: "kurtis-01", name: "Kurti Design 01", price: null, image: null, alt: "" },
-        { id: "kurtis-02", name: "Kurti Design 02", price: null, image: null, alt: "" },
-        { id: "kurtis-03", name: "Kurti Design 03", price: null, image: null, alt: "" },
-        { id: "kurtis-04", name: "Kurti Design 04", price: null, image: null, alt: "" }
+  "whatsappNumber": "918660663399",
+  "phoneNumber": "+918660663399",
+  "phoneDisplay": "+91 86606 63399",
+  "currency": "₹",
+  "shelves": {
+    "kurtis": {
+      "name": "Kurtis",
+      "startingPrice": null,
+      "products": [
+        {
+          "id": "kurtis-01",
+          "name": "Kurti Design 01",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "kurtis-02",
+          "name": "Kurti Design 02",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "kurtis-03",
+          "name": "Kurti Design 03",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "kurtis-04",
+          "name": "Kurti Design 04",
+          "price": null,
+          "image": null,
+          "alt": ""
+        }
       ]
     },
-
     "kurti-sets": {
-      name: "Kurti Sets",
-      startingPrice: null,
-      products: [
-        { id: "kurti-sets-01", name: "Kurti Set Design 01", price: null, image: null, alt: "" },
-        { id: "kurti-sets-02", name: "Kurti Set Design 02", price: null, image: null, alt: "" },
-        { id: "kurti-sets-03", name: "Kurti Set Design 03", price: null, image: null, alt: "" },
-        { id: "kurti-sets-04", name: "Kurti Set Design 04", price: null, image: null, alt: "" }
+      "name": "Kurti Sets",
+      "startingPrice": null,
+      "products": [
+        {
+          "id": "kurti-sets-01",
+          "name": "Kurti Set Design 01",
+          "price": null,
+          "image": "assets/images/products/kurti-sets-01-my7qkmcy0rth.jpg",
+          "alt": ""
+        },
+        {
+          "id": "kurti-sets-02",
+          "name": "Kurti Set Design 02",
+          "price": null,
+          "image": "assets/images/products/kurti-sets-02-my7qktymd3m4.jpg",
+          "alt": ""
+        },
+        {
+          "id": "kurti-sets-03",
+          "name": "Kurti Set Design 03",
+          "price": null,
+          "image": "assets/images/products/kurti-sets-03-my7ql7011tpy.jpg",
+          "alt": ""
+        },
+        {
+          "id": "kurti-sets-04",
+          "name": "Kurti Set Design 04",
+          "price": null,
+          "image": "assets/images/products/kurti-sets-04-my7qlw74bx0t.jpg",
+          "alt": ""
+        }
       ]
     },
-
     "jumbo-sets": {
-      name: "Jumbo Sets",
-      startingPrice: null,
-      products: [
-        { id: "jumbo-sets-01", name: "Jumbo Set Design 01", price: null, image: null, alt: "" },
-        { id: "jumbo-sets-02", name: "Jumbo Set Design 02", price: null, image: null, alt: "" },
-        { id: "jumbo-sets-03", name: "Jumbo Set Design 03", price: null, image: null, alt: "" },
-        { id: "jumbo-sets-04", name: "Jumbo Set Design 04", price: null, image: null, alt: "" }
+      "name": "Jumbo Sets",
+      "startingPrice": null,
+      "products": [
+        {
+          "id": "jumbo-sets-01",
+          "name": "Jumbo Set Design 01",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "jumbo-sets-02",
+          "name": "Jumbo Set Design 02",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "jumbo-sets-03",
+          "name": "Jumbo Set Design 03",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "jumbo-sets-04",
+          "name": "Jumbo Set Design 04",
+          "price": null,
+          "image": null,
+          "alt": ""
+        }
       ]
     },
-
-    leggings: {
-      name: "Leggings",
-      startingPrice: null,
-      products: [
-        { id: "leggings-01", name: "Leggings Design 01", price: null, image: null, alt: "" },
-        { id: "leggings-02", name: "Leggings Design 02", price: null, image: null, alt: "" },
-        { id: "leggings-03", name: "Leggings Design 03", price: null, image: null, alt: "" },
-        { id: "leggings-04", name: "Leggings Design 04", price: null, image: null, alt: "" }
+    "leggings": {
+      "name": "Leggings",
+      "startingPrice": null,
+      "products": [
+        {
+          "id": "leggings-01",
+          "name": "Leggings Design 01",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "leggings-02",
+          "name": "Leggings Design 02",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "leggings-03",
+          "name": "Leggings Design 03",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "leggings-04",
+          "name": "Leggings Design 04",
+          "price": null,
+          "image": null,
+          "alt": ""
+        }
       ]
     },
-
     "straight-pants": {
-      name: "Straight Pants",
-      startingPrice: null,
-      products: [
-        { id: "straight-pants-01", name: "Straight Pant Design 01", price: null, image: null, alt: "" },
-        { id: "straight-pants-02", name: "Straight Pant Design 02", price: null, image: null, alt: "" },
-        { id: "straight-pants-03", name: "Straight Pant Design 03", price: null, image: null, alt: "" },
-        { id: "straight-pants-04", name: "Straight Pant Design 04", price: null, image: null, alt: "" }
+      "name": "Straight Pants",
+      "startingPrice": null,
+      "products": [
+        {
+          "id": "straight-pants-01",
+          "name": "Straight Pant Design 01",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "straight-pants-02",
+          "name": "Straight Pant Design 02",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "straight-pants-03",
+          "name": "Straight Pant Design 03",
+          "price": null,
+          "image": null,
+          "alt": ""
+        },
+        {
+          "id": "straight-pants-04",
+          "name": "Straight Pant Design 04",
+          "price": null,
+          "image": null,
+          "alt": ""
+        }
       ]
     }
   }
